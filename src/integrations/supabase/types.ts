@@ -242,6 +242,15 @@ export type Database = {
         Args: { p_constellation_id: string }
         Returns: undefined
       }
+      submit_constellation: {
+        Args: {
+          p_is_anonymous: boolean
+          p_message: string
+          p_name: string
+          p_star_positions: Json
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

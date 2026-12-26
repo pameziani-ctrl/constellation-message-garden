@@ -8,6 +8,13 @@
       "when": 1798297651265,
       "tag": "0000_migrate_universe_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798298073763,
+      "tag": "0001_secure_constellation_submission",
+      "breakpoints": true
     }
   ]
 }

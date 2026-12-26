@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, Lock, LogOut } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import ContributionForm from '@/components/ContributionForm';
 
 interface ContributorGateProps {
   onBack: () => void;
@@ -52,14 +53,14 @@ export default function ContributorGate({ onBack }: ContributorGateProps) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-40 flex flex-col items-center justify-center px-6"
+      className="fixed inset-0 z-40 flex flex-col items-center overflow-y-auto px-6 py-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.6 }}
     >
       <motion.div
-        className="soft-glow w-full max-w-sm rounded-2xl border border-starlight-300/15 bg-night-800/85 p-8"
+        className={`soft-glow my-auto w-full shrink-0 ${session && profile?.role === 'contributor' ? 'max-w-lg' : 'max-w-sm'} rounded-2xl border border-starlight-300/15 bg-night-800/85 p-8`}
         initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
@@ -79,7 +80,7 @@ export default function ContributorGate({ onBack }: ContributorGateProps) {
         ) : session && !profile ? (
           <>
             <h2 className="font-serif text-2xl text-starlight-100">Your sky is not linked yet</h2>
-            <p className="mt-3 text-sm text-starlight-300/80">This account has no active invitation. Existing invitations will be linked after their records are imported.</p>
+            <p className="mt-3 text-sm text-starlight-300/80">This account has no active invitation. Only the three authorized contributors can place constellations.</p>
             <button type="button" onClick={handleSignOut} className="mt-6 text-sm text-aurora-300">Leave the sky</button>
           </>
         ) : session && profile ? (
@@ -87,10 +88,7 @@ export default function ContributorGate({ onBack }: ContributorGateProps) {
             <h2 className="font-serif text-2xl font-light text-starlight-100">
               Welcome back, {profile.display_name}
             </h2>
-            <p className="mt-3 text-sm font-light leading-relaxed text-starlight-300/80">
-              You are among the few who can place light in this sky. Your
-              constellation tools will appear here as they are finished.
-            </p>
+            {profile.role === 'contributor' && profile.is_active ? <ContributionForm /> : <p className="mt-3 text-sm text-starlight-300/80">You can explore the sky. Contribution tools are only available to authorized contributors.</p>}
             <button
               type="button"
               onClick={handleSignOut}

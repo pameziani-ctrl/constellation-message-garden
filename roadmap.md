@@ -5,3 +5,8 @@
 - [ ] Import existing application records and users — deferred by user (Skip for now).
 - [ ] Verify an imported user's email confirmation, password setup, and private data — deferred with user import; requires exports and user participation.
 - [ ] Publish and complete cutover — waiting on publishing.
+
+# Contributor functionality
+- [ ] Add star selection, connected constellations, optional names, messages, and submission.
+- [ ] Verify persistence, owner-only writes, and anonymous-author protection.
+- [ ] Authorize the three contributors — waiting on their email addresses.
