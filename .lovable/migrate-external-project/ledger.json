@@ -106,5 +106,21 @@
       "status": "pending",
       "next_action": "Preview and public privacy checks passed. Imported-user verification deferred with the user import; multi-client delivery remains unverified."
     }
-  ]
+  ],
+  "contributor_functionality": {
+    "status": "verified_with_test_account",
+    "verified": [
+      "star selection and ordered connections",
+      "required message and optional name",
+      "Cloud submission and persistence after reload",
+      "anonymous recipient view omits author identity",
+      "another contributor cannot update or delete a different owner record",
+      "test contributions, discoveries, profiles, and roles removed"
+    ],
+    "pending": [
+      "Authorize three real contributors after owner supplies email addresses",
+      "Real-account first-visit email verification",
+      "Publishing"
+    ]
+  }
 }
