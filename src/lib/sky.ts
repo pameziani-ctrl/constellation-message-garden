@@ -9,7 +9,7 @@ export const skyQueryOptions = queryOptions({
     let offset = 0;
     for (;;) {
       const { data, error } = await supabase.from('public_constellations')
-        .select('id, name, message, star_positions, created_at')
+        .select('*')
         .order('created_at').order('id').range(offset, offset + 499);
       if (error) return { constellations: [], errorMessage: 'The sky could not be reached. Please try again in a moment.' };
       if (!data?.length) break;

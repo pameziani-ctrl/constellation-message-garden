@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { cellStyle } from '@/lib/layout';
 import type { ConstellationShape, StarPosition } from '@/types';
 
 interface ConstellationLayerProps {
@@ -8,6 +9,7 @@ interface ConstellationLayerProps {
   selected: boolean;
   onSelect: (id: string) => void;
   index: number;
+  slot: number;
 }
 
 export default function ConstellationLayer({
@@ -17,6 +19,7 @@ export default function ConstellationLayer({
   selected,
   onSelect,
   index,
+  slot,
 }: ConstellationLayerProps) {
   const reduceMotion = useReducedMotion();
   const active = selected;
@@ -27,10 +30,10 @@ export default function ConstellationLayer({
       type="button"
       onClick={() => onSelect(id)}
       className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
-      style={{ left: `${shape.center.x * 100}%`, top: `${shape.center.y * 100}%` }}
+      style={cellStyle(slot)}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: reduceMotion ? 0 : 2.4 + index * 0.4, duration: 2, ease: 'easeOut' }}
+      transition={{ delay: reduceMotion ? 0 : 2.4 + Math.min(index, 8) * 0.3, duration: 2, ease: 'easeOut' }}
       whileHover={{ scale: 1.04 }}
       whileTap={{ scale: 0.97 }}
       aria-label={`Constellation ${name}`}

@@ -25,6 +25,7 @@ export interface PublicConstellation {
   message: string;
   star_positions: ConstellationShape;
   created_at: string;
+  slot?: number | null;
 }
 
 export interface ContributorProfile {

@@ -10,6 +10,7 @@ import ConstellationPanel from '@/components/ConstellationPanel';
 import ContributorGate from '@/components/ContributorGate';
 import { useConstellations } from '@/hooks/useConstellations';
 import { recordDiscovery } from '@/lib/discoveries';
+import { fitView } from '@/lib/layout';
 import { Moon, Sparkles } from 'lucide-react';
 
 type View = 'intro' | 'explore' | 'contributor';
@@ -43,6 +44,9 @@ function Universe() {
     (view === 'explore' || view === 'contributor') &&
     (sky.status === 'ready' || sky.status === 'empty');
 
+  // Until the database provides a slot, fall back to the loading order
+  const slots = sky.constellations.map((c, i) => c.slot ?? i);
+
   const handleSelect = (id: string) => {
     setSelectedConstellation(id);
     recordDiscovery(id);
@@ -70,7 +74,10 @@ function Universe() {
 
       {showExploreUi && sky.status === 'ready' && (
         <div className="absolute inset-0">
-          <TransformWrapper minScale={0.6} maxScale={3} wheel={{ step: 0.08 }} centerOnInit={false} doubleClick={{ disabled: true }}>
+          {(() => {
+          const view = fitView(slots, window.innerWidth, window.innerHeight);
+          return (
+          <TransformWrapper initialScale={view.scale} initialPositionX={view.x} initialPositionY={view.y} limitToBounds={false} minScale={Math.min(0.6, view.scale)} maxScale={3} wheel={{ step: 0.08 }} centerOnInit={false} doubleClick={{ disabled: true }}>
           <TransformComponent wrapperClass="!w-full !h-full" contentClass="!w-full !h-full">
           {sky.constellations.map((c, i) => (
             <ConstellationLayer
@@ -81,10 +88,13 @@ function Universe() {
               selected={selectedConstellation === c.id}
               onSelect={handleSelect}
               index={i}
+              slot={slots[i] ?? i}
             />
           ))}
           </TransformComponent>
           </TransformWrapper>
+          );
+          })()}
         </div>
       )}
 
