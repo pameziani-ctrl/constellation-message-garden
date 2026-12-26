@@ -10,3 +10,4 @@
 - [ ] Add star selection, connected constellations, optional names, messages, and submission.
 - [ ] Verify persistence, owner-only writes, and anonymous-author protection.
 - [ ] Authorize the three contributors — waiting on their email addresses.
+- [ ] Test with an approved temporary contributor account; remove only that test account and its test contributions, preserving all production data.
