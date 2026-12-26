@@ -1,0 +1,110 @@
+{
+  "source": "bolt",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Vite React 18, single-screen night sky",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Original intro, sky, message panel, contributor entry, and recovery safeguards checked on desktop and phone."
+    },
+    {
+      "capability": "schema",
+      "source": "Three tables, public view, discovery function, RLS",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Cloud schema confirmed; temporary create/read/update/delete and discovery write verified; test rows removed."
+    },
+    {
+      "capability": "records",
+      "source": "No table exports bundled",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request application table exports after preview"
+    },
+    {
+      "capability": "auth identities",
+      "source": "Email/password sign-in; no user export",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request original user IDs and emails; verify first-login flow"
+    },
+    {
+      "capability": "authorization",
+      "source": "Contributor and recipient roles; active profiles",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Signed-out private-data denial verified; imported-user ownership and role paths await user export."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "No media or storage call sites",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "external providers",
+      "source": "Only source database/auth client detected",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": "App reads and writes use Lovable Cloud, not the source connection."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "public_constellations and record_discovery RPC",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Public view omits all author fields; discovery RPC exercised from browser."
+    },
+    {
+      "capability": "callbacks",
+      "source": "No non-auth callbacks detected",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhook call sites detected",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "No schedules detected",
+      "outcome": "none",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "Source database URL and publishable key only",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": "Generated Cloud publishable connection is used; no source credentials required."
+    },
+    {
+      "capability": "realtime",
+      "source": "postgres_changes on constellations",
+      "outcome": "migrate",
+      "status": "implemented",
+      "next_action": "Data-free public broadcast and debounced refetch implemented; multi-client delivery remains unverified."
+    },
+    {
+      "capability": "cutover",
+      "source": "No published target yet",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Publish and update any existing shared site links"
+    },
+    {
+      "capability": "verification",
+      "source": "Intro, sky, contributor login, discoveries",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Build OK, four tests passed, desktop/phone checked; imported-user email/password/private-data flow awaits exports."
+    }
+  ]
+}

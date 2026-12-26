@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Keep the imported night-sky experience in TanStack routes with React 19 and Tailwind v4; retain target framework pins for platform compatibility.
+- Store original contributor IDs separately from verified Cloud auth IDs; protected identity mappings and user_roles preserve ownership without trusting client metadata.
+- Expose only public constellation content through public_constellations; realtime broadcasts contain no row data to protect anonymous authors.
