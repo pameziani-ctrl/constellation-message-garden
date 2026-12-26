@@ -19,15 +19,15 @@
       "capability": "records",
       "source": "No table exports bundled",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Request application table exports after preview"
+      "status": "deferred_by_user",
+      "next_action": "User chose Skip for now. Do not import existing records or users until they provide exports and request resuming."
     },
     {
       "capability": "auth identities",
       "source": "Email/password sign-in; no user export",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Request original user IDs and emails; verify first-login flow"
+      "status": "deferred_by_user",
+      "next_action": "User chose Skip for now. Do not import existing records or users until they provide exports and request resuming."
     },
     {
       "capability": "authorization",
@@ -104,7 +104,7 @@
       "source": "Intro, sky, contributor login, discoveries",
       "outcome": "verify",
       "status": "pending",
-      "next_action": "Build OK, four tests passed, desktop/phone checked; imported-user email/password/private-data flow awaits exports."
+      "next_action": "Preview and public privacy checks passed. Imported-user verification deferred with the user import; multi-client delivery remains unverified."
     }
   ]
 }
